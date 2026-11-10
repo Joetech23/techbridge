@@ -27,7 +27,13 @@ export function ServiceCard({ s, i = 0 }: { s: Service; i?: number }) {
 
 export function CaseCard({ cs, i = 0 }: { cs: CaseItem; i?: number }) {
   return (
-    <Link href="/contact" className="case-card" style={vars({ '--i': i })}>
+    <Link
+      href={cs.url || '/contact'}
+      {...(cs.url ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      className="case-card"
+      style={vars({ '--i': i })}
+      aria-label={cs.url ? `${cs.title} (opens ${cs.client ?? 'the site'} in a new tab)` : undefined}
+    >
       <span className="case-photo">
         <Photo id={cs.image} alt="" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 320px" />
         <span className="case-sector">{cs.sector}</span>
@@ -38,7 +44,7 @@ export function CaseCard({ cs, i = 0 }: { cs: CaseItem; i?: number }) {
       <span className="case-body">
         <span className="case-service">{cs.serviceLabel}</span>
         <span className="case-title">{cs.title}</span>
-        <span className="case-note">Sample story. Replace with the client’s challenge and results.</span>
+        <span className="case-note">{cs.summary ?? 'Sample story. Replace with the client’s challenge and results.'}</span>
       </span>
     </Link>
   );
