@@ -10,13 +10,13 @@ type Filter = (typeof caseSectors)[number];
 
 /** Animated segmented filter with a sliding highlight. */
 export function FilterBar<T extends string>({ options, value, onChange, label }: { options: readonly T[]; value: T; onChange: (v: T) => void; label: string }) {
-  const [pill, setPill] = useState({ x: 0, w: 0, ready: false });
+  const [pill, setPill] = useState({ x: 0, y: 0, w: 0, h: 0, ready: false });
   const btns = useRef<(HTMLButtonElement | null)[]>([]);
 
   useLayoutEffect(() => {
     const measure = () => {
       const el = btns.current[options.indexOf(value)];
-      if (el) setPill({ x: el.offsetLeft, w: el.offsetWidth, ready: true });
+      if (el) setPill({ x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight, ready: true });
     };
     measure();
     window.addEventListener('resize', measure);
@@ -26,7 +26,7 @@ export function FilterBar<T extends string>({ options, value, onChange, label }:
 
   return (
     <div className="filters" role="tablist" aria-label={label}>
-      <span className={`filter-pill${pill.ready ? ' ready' : ''}`} style={vars({ '--x': `${pill.x}px`, '--w': `${pill.w}px` })} aria-hidden />
+      <span className={`filter-pill${pill.ready ? ' ready' : ''}`} style={vars({ '--x': `${pill.x}px`, '--y': `${pill.y}px`, '--w': `${pill.w}px`, '--h': `${pill.h}px` })} aria-hidden />
       {options.map((f, i) => (
         <button
           key={f}

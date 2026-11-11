@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { cases } from '@/lib/cases';
+import { caseHref, cases } from '@/lib/cases';
 import { facts, img, platforms, steps, whys } from '@/lib/content';
 import { postHref, posts } from '@/lib/insights';
 import { Carousel, CarouselNav, CarouselTrack } from './Carousel';
@@ -176,7 +176,7 @@ export function CaseRow() {
         </div>
         <CarouselTrack className="gutter-track">
           {[...cases, ...cases.slice(0, 2)].map((cs, i) => (
-            <Link key={i} href="/case-studies" className="ccard" data-reveal style={vars({ '--d': Math.min(i, 4) * 90 })}>
+            <Link key={i} href={cs.slug ? caseHref(cs) : '/case-studies'} className="ccard" data-reveal style={vars({ '--d': Math.min(i, 4) * 90 })}>
               <span className="ccard-photo">
                 <Photo id={cs.image} alt="" sizes="(max-width: 640px) 80vw, 400px" />
               </span>

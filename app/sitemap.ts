@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { site } from '@/lib/content';
+import { cases } from '@/lib/cases';
 import { industries } from '@/lib/industries';
 import { posts } from '@/lib/insights';
 import { showPartners } from '@/lib/nav';
@@ -15,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/careers',
     '/contact',
     '/case-studies',
+    ...cases.flatMap((c) => (c.slug ? [`/case-studies/${c.slug}`] : [])),
     '/insights',
     ...services.map((s) => `/services/${s.slug}`),
     ...industries.map((i) => `/industries/${i.slug}`),

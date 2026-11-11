@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { CaseItem } from '@/lib/cases';
+import { caseHref, type CaseItem } from '@/lib/cases';
 import type { Post } from '@/lib/insights';
 import { postHref } from '@/lib/insights';
 import type { Service } from '@/lib/services';
@@ -27,13 +27,7 @@ export function ServiceCard({ s, i = 0 }: { s: Service; i?: number }) {
 
 export function CaseCard({ cs, i = 0 }: { cs: CaseItem; i?: number }) {
   return (
-    <Link
-      href={cs.url || '/contact'}
-      {...(cs.url ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      className="case-card"
-      style={vars({ '--i': i })}
-      aria-label={cs.url ? `${cs.title} (opens ${cs.client ?? 'the site'} in a new tab)` : undefined}
-    >
+    <Link href={caseHref(cs)} className="case-card" style={vars({ '--i': i })}>
       <span className="case-photo">
         <Photo id={cs.image} alt="" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 320px" />
         <span className="case-sector">{cs.sector}</span>
