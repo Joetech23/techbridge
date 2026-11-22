@@ -5,13 +5,15 @@ import { serviceHref, services } from './services';
 
 // Set to false to hide the Accreditations & partners page and every link to it.
 export const showPartners = true;
+// Set to true to bring back the Careers page and every link to it.
+export const showCareers = false;
 
 export const companyLinks = [
   { name: 'About us', desc: 'Our story, mission, values and how we work.', href: '/about' },
   { name: 'Our team', desc: 'The consultants and architects behind the work.', href: '/team' },
   { name: 'Accreditations & partners', desc: 'Platforms, standards and certifications.', href: '/accreditations' },
   { name: 'Careers', desc: 'Contract, freelance and consultancy opportunities.', href: '/careers' },
-].filter((l) => showPartners || l.href !== '/accreditations');
+].filter((l) => (showPartners || l.href !== '/accreditations') && (showCareers || l.href !== '/careers'));
 
 export const serviceCats = [
   { label: 'Strategy & Advisory', slugs: ['digital-consulting', 'devops-maturity-assessment'] },
@@ -28,7 +30,7 @@ export const mobileLinks = [
   { label: 'Case studies', href: '/case-studies' },
   { label: 'Insights', href: '/insights' },
   { label: 'About us', href: '/about' },
-  { label: 'Careers', href: '/careers' },
+  ...(showCareers ? [{ label: 'Careers', href: '/careers' }] : []),
 ];
 
 export const footerCols = [
@@ -50,9 +52,13 @@ export const footerCols = [
       { label: 'About us', href: '/about' },
       { label: 'Our team', href: '/team' },
       ...(showPartners ? [{ label: 'Accreditations', href: '/accreditations' }] : []),
-      { label: 'Careers', href: '/careers' },
-      { label: 'Job openings', href: '/careers#openings' },
-      { label: 'Submit your CV', href: '/careers#apply' },
+      ...(showCareers
+        ? [
+            { label: 'Careers', href: '/careers' },
+            { label: 'Job openings', href: '/careers#openings' },
+            { label: 'Submit your CV', href: '/careers#apply' },
+          ]
+        : []),
       { label: 'Contact', href: '/contact' },
     ],
   },

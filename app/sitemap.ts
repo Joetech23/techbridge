@@ -3,7 +3,7 @@ import { site } from '@/lib/content';
 import { cases } from '@/lib/cases';
 import { industries } from '@/lib/industries';
 import { posts } from '@/lib/insights';
-import { showPartners } from '@/lib/nav';
+import { showCareers, showPartners } from '@/lib/nav';
 import { services } from '@/lib/services';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/about',
     '/team',
     ...(showPartners ? ['/accreditations'] : []),
-    '/careers',
+    ...(showCareers ? ['/careers'] : []),
     '/contact',
     '/case-studies',
     ...cases.flatMap((c) => (c.slug ? [`/case-studies/${c.slug}`] : [])),

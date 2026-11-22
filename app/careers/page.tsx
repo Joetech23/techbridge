@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import CareersForm from '@/components/CareersForm';
 import { WhyIcon, vars } from '@/components/Icons';
 import JobBoard from '@/components/JobBoard';
@@ -7,6 +8,7 @@ import { Head } from '@/components/page/Cards';
 import PageHero from '@/components/page/PageHero';
 import { careerPerks } from '@/lib/company';
 import { img, site } from '@/lib/content';
+import { showCareers } from '@/lib/nav';
 
 export const metadata: Metadata = {
   title: 'Careers, Contract & Freelance Opportunities | TechBridge',
@@ -15,6 +17,7 @@ export const metadata: Metadata = {
 };
 
 export default function CareersPage() {
+  if (!showCareers) notFound();
   return (
     <>
       <PageHero

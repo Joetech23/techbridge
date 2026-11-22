@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { img } from '@/lib/content';
 import { industries, industryHref } from '@/lib/industries';
-import { companyLinks, mobileLinks, serviceCats } from '@/lib/nav';
+import { companyLinks, mobileLinks, serviceCats, showCareers } from '@/lib/nav';
 import { serviceHref } from '@/lib/services';
 import { ArrowDisc, ArrowRight, Chevron, SearchIcon, vars } from './Icons';
 import Photo from './Photo';
@@ -19,7 +19,7 @@ const navItems: { label: string; menu?: Exclude<Menu, null>; href?: string; matc
   { label: 'Company', menu: 'co', match: ['/about', '/team', '/accreditations'] },
   { label: 'Case studies', href: '/case-studies', match: ['/case-studies'] },
   { label: 'Insights', href: '/insights', match: ['/insights'] },
-  { label: 'Careers', href: '/careers', match: ['/careers'] },
+  ...(showCareers ? [{ label: 'Careers', href: '/careers', match: ['/careers'] }] : []),
 ];
 
 export default function Header() {

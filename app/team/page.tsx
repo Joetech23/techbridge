@@ -6,6 +6,7 @@ import PageHero from '@/components/page/PageHero';
 import TeamGrid from '@/components/TeamGrid';
 import { disciplines, team } from '@/lib/company';
 import { site } from '@/lib/content';
+import { showCareers } from '@/lib/nav';
 
 export const metadata: Metadata = {
   title: 'Our Team | TechBridge Consultancy',
@@ -52,6 +53,7 @@ export default function TeamPage() {
         </div>
       </section>
 
+      {showCareers && (
       <section className="container section-pad no-top">
         <div className="join-band" data-reveal>
           <div>
@@ -63,6 +65,7 @@ export default function TeamPage() {
           </Link>
         </div>
       </section>
+      )}
     </>
   );
 }
