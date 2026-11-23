@@ -8,42 +8,90 @@ export const legal: Record<'privacy' | 'cookies' | 'terms', { title: string; seo
   privacy: {
     title: 'Privacy policy',
     seoTitle: 'Privacy Policy | TechBridge',
-    desc: 'How TechBridge Consultancy collects, uses and protects your personal data.',
+    desc: 'How TechBridge Consultancy collects, uses and protects personal data under the UK GDPR and the Data Protection Act 2018.',
     updated: 'November 2026',
+    // Client-supplied policy (Techbridge-Privacy-Policy.pdf, 21 Nov 2026).
     body: [
-      { p: [`This policy explains how ${site.legalName} (“TechBridge”, “we”, “us”) collects and uses personal data when you use this website or contact us. We are the data controller for this information and are registered with the Information Commissioner’s Office (ICO) under registration number ${site.ico.number}.`] },
       {
-        h: 'What we collect',
+        p: [
+          `${site.legalName} (“TechBridge”, “we”, “us”) is the data controller for personal data about our clients, prospective clients, suppliers, associates and website visitors. When we process data on a client’s behalf during a project, we act as a data processor under a written agreement with that client. We comply with the UK GDPR and the Data Protection Act 2018.`,
+        ],
+      },
+      {
+        h: '1. Who we are and how to contact us',
+        p: [
+          `${site.legalName}, company number ${site.companyNumber}, registered office: ${site.address.street}, ${site.address.city} ${site.address.postcode}.`,
+          `Email: ${site.email}. ICO registration number: ${site.ico.number}.`,
+        ],
+      },
+      {
+        h: '2. What we collect',
         list: [
-          { t: 'Enquiries', d: 'Your name, email address, organisation and the details you share when you send us a message through the contact form.' },
-          { t: 'Careers applications', d: 'Your name, email address, the opportunity you’re interested in, any links you share and what you tell us about yourself.' },
-          { t: 'Newsletter', d: 'Your email address, if you subscribe to the TechBridge briefing.' },
-          { t: 'Website usage', d: 'Technical information such as pages visited and device type. Analytics cookies are only used with your consent.' },
+          { t: 'Business contact details', d: 'Name, job title, organisation, email and phone.' },
+          { t: 'Client and project information', d: 'Contracts, correspondence, meeting notes and invoices.' },
+          { t: 'Associates and suppliers', d: 'Contact details, CV, qualifications, right-to-work and bank details for payment.' },
+          { t: 'Website data', d: 'Enquiry forms, cookies and analytics data.' },
+          { t: 'Client systems data', d: 'During cloud, DevOps or security (VAPT) work we may access personal data held in client systems. We process it only on the client’s written instructions.' },
         ],
       },
       {
-        h: 'How we use it',
+        h: '3. Why we use it and our lawful basis',
+        list: [
+          { t: 'Responding to enquiries and preparing proposals or bids', d: 'Legitimate interests; steps before a contract.' },
+          { t: 'Delivering services and managing client relationships', d: 'Contract.' },
+          { t: 'Engaging and paying associates and suppliers', d: 'Contract; legal obligation.' },
+          { t: 'Accounting, tax and legal compliance', d: 'Legal obligation.' },
+          { t: 'Security of our systems and services', d: 'Legitimate interests.' },
+          { t: 'Business updates and marketing', d: 'Legitimate interests (business contacts) or consent; you can opt out at any time.' },
+        ],
+      },
+      {
+        h: '4. Who we share it with',
+        list: [
+          { t: 'Associates and subcontractors', d: 'Those delivering a project, under confidentiality and data protection terms.' },
+          { t: 'IT and cloud providers', d: 'Trusted providers (for example Microsoft Azure and AWS) that host our systems.' },
+          { t: 'Professional advisers', d: 'Our accountants, insurers and professional advisers.' },
+          { t: 'Public sector buyers', d: 'Buyers and procurement portals when we submit bids.' },
+          { t: 'Authorities', d: 'Where the law requires it.' },
+        ],
+      },
+      { p: ['We never sell personal data.'] },
+      {
+        h: '5. International transfers',
+        p: ['Some providers may process data outside the UK. Where they do, we use UK adequacy regulations or the ICO’s International Data Transfer Agreement (IDTA) or Addendum.'],
+      },
+      {
+        h: '6. How long we keep it',
+        list: [
+          { t: 'Client, contract and financial records', d: '6 years after the contract ends.' },
+          { t: 'Enquiries that do not become clients', d: '12 months.' },
+          { t: 'Associate CVs and details', d: '2 years after last engagement.' },
+          { t: 'Client systems data and VAPT findings', d: 'Returned or securely deleted at the end of the project, as agreed with the client.' },
+        ],
+      },
+      {
+        h: '7. How we protect it',
+        p: ['We use access controls, multi-factor authentication, encryption and least-privilege access, in line with Cyber Essentials. Security testing is carried out only with written client authorisation. We report qualifying breaches to the ICO within 72 hours and notify affected clients without undue delay.'],
+      },
+      {
+        h: '8. Your rights',
+        p: ['You have the right to: access your data; have it corrected; have it erased; restrict or object to its use (including direct marketing, at any time); data portability; and to withdraw consent where we rely on it. We will respond within one month. There is no charge in most cases.'],
+      },
+      {
+        h: '9. Cookies',
+        p: ['We use essential cookies to run our website and, only with your consent, analytics cookies. You can change your choice at any time through the cookie banner. See our cookie policy for details.'],
+      },
+      {
+        h: '10. Complaints',
         p: [
-          'To respond to your enquiry, assess job and placement applications and send the newsletter you asked for. Our lawful bases are your consent, steps taken at your request before entering a contract, and our legitimate interest in running and improving our business.',
-          'We do not sell your personal data.',
+          `Please contact us first at ${site.email} so we can help.`,
+          'You also have the right to complain to the Information Commissioner’s Office (ICO): ico.org.uk/make-a-complaint or 0303 123 1113.',
         ],
       },
       {
-        h: 'Sharing and storage',
-        p: ['We use trusted service providers to host this website and to manage email, scheduling and customer records. They process data only on our instructions. Where data is transferred outside the UK, we use appropriate safeguards.'],
+        h: '11. Changes',
+        p: ['We may update this policy. The latest version is always on our website.'],
       },
-      {
-        h: 'How long we keep it',
-        p: ['We keep enquiry and client records for as long as needed to provide our services and meet legal obligations. Unsuccessful careers applications and newsletter data are deleted when no longer needed or when you ask us to.'],
-      },
-      {
-        h: 'Your rights',
-        p: [
-          `Under UK GDPR you can ask to access, correct or delete your data, object to or restrict processing, and withdraw consent at any time. Email ${site.email} to make a request.`,
-          'You can also complain to the Information Commissioner’s Office (ico.org.uk) if you’re unhappy with how we handle your data.',
-        ],
-      },
-      { h: 'Contact', p: [`${addr}. Email: ${site.email}.`] },
     ],
   },
   cookies: {

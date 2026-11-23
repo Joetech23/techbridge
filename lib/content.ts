@@ -3,6 +3,7 @@
 export const site = {
   name: 'TechBridge',
   legalName: 'TechBridge Consultancy Ltd',
+  companyNumber: '16742781',
   url: 'https://www.techbridgedigital.co.uk',
   // General enquiries (contact page, footer). Careers applications go to `onboardingEmail`.
   email: 'hello@techbridgedigital.co.uk',
