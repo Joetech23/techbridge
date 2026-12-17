@@ -147,8 +147,12 @@ export const standards = [
   { name: 'UK GDPR', desc: 'Data protection obligations designed into systems and processes.' },
 ];
 
-// TechBridge's own certifications. Add once confirmed by the client.
-export const accreditations: { name: string; desc: string }[] = [];
+// TechBridge's certifications, from the badges the client sent (December 2026).
+export const accreditations: { name: string; desc: string; logo: string }[] = [
+  { name: 'AWS Certified Solutions Architect – Professional', desc: 'Amazon Web Services’ advanced certification for designing secure, resilient architectures on AWS.', logo: '/accreditations/aws-sap.png' },
+  { name: 'Certified Kubernetes Administrator', desc: 'The Cloud Native Computing Foundation certification for installing, running and securing Kubernetes clusters.', logo: '/accreditations/cka.png' },
+  { name: 'HashiCorp Terraform', desc: 'Infrastructure as code with Terraform, used to build and change cloud environments safely and repeatably.', logo: '/accreditations/terraform.png' },
+];
 
 export const careerPerks = [
   { icon: 'flask', title: 'Real client projects', desc: 'Work on live cloud, security, data and web projects, not practice exercises.' },

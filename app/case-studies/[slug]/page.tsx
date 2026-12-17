@@ -131,6 +131,16 @@ export default async function CaseStudyPage({ params }: Props) {
                 ))}
               </dl>
             </section>
+            {d.results?.length ? (
+              <section data-reveal>
+                <span className="cs-kicker">Results at launch</span>
+                <ul className="cs-results">
+                  {d.results.map((r) => (
+                    <li key={r}>{r}</li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
             <section data-reveal>
               <span className="cs-kicker">Where it stands</span>
               <p>{d.status}</p>

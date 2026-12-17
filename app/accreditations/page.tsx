@@ -57,9 +57,13 @@ export default function AccreditationsPage() {
       <section className="container section-pad">
         <Head label="Our accreditations" title="TechBridge certifications." />
         {accreditations.length ? (
-          <div className="partner-grid">
+          <div className="partner-grid accred-grid">
             {accreditations.map((a, i) => (
-              <div key={a.name} className="partner" data-reveal style={vars({ '--d': i * 90 })}>
+              <div key={a.name} className="partner accred" data-reveal style={vars({ '--d': i * 90 })}>
+                <span className="accred-logo">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={a.logo} alt={`${a.name} badge`} loading="lazy" />
+                </span>
                 <span className="partner-name">{a.name}</span>
                 <span className="partner-desc">{a.desc}</span>
               </div>
