@@ -92,8 +92,8 @@ export default function AboutPage() {
               <ArrowDisc />
             </Link>
             <Link href="/accreditations" className="link-panel" data-reveal style={vars({ '--d': 100 })}>
-              <span className="link-panel-title">Accreditations and partners</span>
-              <span className="link-panel-desc">The platforms we work on and the standards we help you meet.</span>
+              <span className="link-panel-title">Accreditations</span>
+              <span className="link-panel-desc">The certifications TechBridge holds.</span>
               <ArrowDisc />
             </Link>
           </div>

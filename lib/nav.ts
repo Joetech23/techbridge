@@ -11,7 +11,7 @@ export const showCareers = false;
 export const companyLinks = [
   { name: 'About us', desc: 'Our story, mission, values and how we work.', href: '/about' },
   { name: 'Our team', desc: 'The consultants and architects behind the work.', href: '/team' },
-  { name: 'Accreditations & partners', desc: 'Platforms, standards and certifications.', href: '/accreditations' },
+  { name: 'Accreditations', desc: 'The certifications TechBridge holds.', href: '/accreditations' },
   { name: 'Careers', desc: 'Contract, freelance and consultancy opportunities.', href: '/careers' },
 ].filter((l) => (showPartners || l.href !== '/accreditations') && (showCareers || l.href !== '/careers'));
 
