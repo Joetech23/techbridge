@@ -4,6 +4,7 @@ import { cases } from '@/lib/cases';
 import { industries } from '@/lib/industries';
 import { posts } from '@/lib/insights';
 import { showCareers, showPartners } from '@/lib/nav';
+import { plansPublic } from '@/lib/plans';
 import { services } from '@/lib/services';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -15,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(showPartners ? ['/accreditations'] : []),
     ...(showCareers ? ['/careers'] : []),
     '/contact',
+    ...(plansPublic ? ['/plans'] : []),
     '/case-studies',
     ...cases.flatMap((c) => (c.slug ? [`/case-studies/${c.slug}`] : [])),
     '/insights',
